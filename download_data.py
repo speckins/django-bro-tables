@@ -33,7 +33,7 @@ class DataDownloader:
         tables = self.s.get(self.host + "/bro/api/table/").json()
         for t in tables:
             filename = "tables/%(name)s.csv" % t
-            print filename
+            print(filename)
             c = self.s.get(t['flat'])
             self.write_file(filename, c.text)
 
@@ -41,7 +41,7 @@ class DataDownloader:
         regexes = self.s.get(self.host + "/bro/api/regex/").json()
         for regex in regexes:
             filename = "regexes/%(name)s.csv" % regex
-            print filename
+            print(filename)
             c = self.s.get(regex['csv'])
             self.write_file(filename, c.text)
 
@@ -49,8 +49,8 @@ class DataDownloader:
         for f in self.download_tables, self.download_regexes:
             try :
                 f()
-            except Exception, e:
-                print e
+            except Exception as e:
+                print(e)
 
 if __name__ == "__main__":
     token = os.getenv("portal_token")

@@ -14,7 +14,7 @@ class Command(BaseCommand):
 
     def do_import(self, filename):
         table_name = os.path.basename(filename).replace(".csv","")
-        print filename, table_name
+        print(filename, table_name)
         regex, _ = Regex.objects.get_or_create(name=table_name, defaults = { "name": table_name } )
 
         for rec in csv.reader(open(filename)):

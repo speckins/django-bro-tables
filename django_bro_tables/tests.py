@@ -40,4 +40,4 @@ class CSVTestCase(TestCase):
 
     def test_bro_table_as_csv(self):
         response = self.client.get('/bro/api/table/flat/test.csv')
-        self.assertMultiLineEqual(response.content, EXPECTED_TABLE_CSV)
+        self.assertMultiLineEqual(response.content.decode('utf-8'), EXPECTED_TABLE_CSV)

@@ -16,7 +16,7 @@ class Command(BaseCommand):
 
     def do_import(self, filename):
         table_name = os.path.basename(filename).replace(".csv","")
-        print filename, table_name
+        print(filename, table_name)
         data = list(csv.reader(open(filename), delimiter="\t"))
 
         fields = data.pop(0)[1:]
@@ -29,7 +29,7 @@ class Command(BaseCommand):
         })
 
         for rec in data:
-            pairs = zip(fields, rec)
+            pairs = list(zip(fields, rec))
             mapping = dict(pairs)
             obj = {}
 

@@ -1,5 +1,5 @@
 import csv
-from six import StringIO, text_type, PY2
+from io import StringIO
 
 from rest_framework.renderers import BaseRenderer
 
@@ -26,10 +26,6 @@ class BroTSVRenderer(BaseRenderer):
             data = [header] + data
 
         for row in data:
-            # Assume that strings should be encoded as UTF-8
-            csv_writer.writerow([
-                elem.encode('utf-8') if isinstance(elem, text_type) and PY2 else elem
-                for elem in row
-            ])
+            csv_writer.writerow(row)
 
-        return csv_buffer.getvalue()    
+        return csv_buffer.getvalue().encode('utf-8')
